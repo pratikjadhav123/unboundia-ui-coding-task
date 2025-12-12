@@ -1,0 +1,146 @@
+@import '../../styles/variables';
+
+.contact {
+  width: 100%;
+}
+
+.hero {
+  background: linear-gradient(135deg, $primary 0%, $primary-dark 100%);
+  color: $white;
+  padding: 5rem 0;
+  text-align: center;
+
+  @media (max-width: $breakpoint-md) {
+    padding: 3rem 0;
+  }
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+
+  @media (max-width: $breakpoint-md) {
+    padding: 0 1rem;
+  }
+}
+
+.title {
+  font-size: $font-size-4xl;
+  font-weight: $font-weight-bold;
+  margin-bottom: 1.5rem;
+
+  @media (max-width: $breakpoint-md) {
+    font-size: $font-size-3xl;
+  }
+}
+
+.description {
+  font-size: $font-size-xl;
+  max-width: 800px;
+  margin: 0 auto;
+  opacity: 0.95;
+  line-height: 1.6;
+
+  @media (max-width: $breakpoint-md) {
+    font-size: $font-size-lg;
+  }
+}
+
+.section {
+  padding: 5rem 0;
+
+  @media (max-width: $breakpoint-md) {
+    padding: 3rem 0;
+  }
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 3rem;
+
+  @media (max-width: $breakpoint-lg) {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.formCard {
+  padding: 2.5rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.label {
+  font-weight: $font-weight-medium;
+  color: var(--foreground);
+  font-size: $font-size-base;
+}
+
+.input,
+.textarea {
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: $radius-md;
+  font-size: $font-size-base;
+  font-family: inherit;
+  background: var(--background);
+  color: var(--foreground);
+  transition: border-color $transition-base;
+
+  &:focus {
+    outline: none;
+    border-color: $primary;
+  }
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.submitButton {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.infoCard {
+  padding: 2rem;
+}
+
+.infoTitle {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  margin-bottom: 1.5rem;
+  color: var(--foreground);
+}
+
+.infoItem {
+  margin-bottom: 1rem;
+  color: var(--foreground);
+  opacity: 0.8;
+  line-height: 1.6;
+
+  strong {
+    color: var(--foreground);
+    opacity: 1;
+  }
+}
+

@@ -1,0 +1,244 @@
+.testimonials {
+  padding: 120px 0;
+  background: var(--background);
+  position: relative;
+  overflow: hidden;
+
+  .backgroundText {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12rem;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.03);
+    z-index: 0;
+    white-space: nowrap;
+
+    @media (max-width: 768px) {
+      font-size: 6rem;
+    }
+  }
+
+  .wavyLine {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: var(--gradient-primary);
+    border-radius: 2px;
+    z-index: 1;
+  }
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--foreground);
+    text-align: center;
+    margin-bottom: 4rem;
+    line-height: 1.2;
+
+    @media (max-width: 768px) {
+      font-size: 2rem;
+    }
+  }
+
+  .testimonialsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-bottom: 3rem;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+    }
+
+    .testimonialCard {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 2.5rem;
+      position: relative;
+      transition: transform 0.3s, box-shadow 0.3s;
+
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+      }
+
+      .quoteIcon {
+        font-size: 5rem;
+        font-weight: 700;
+        background: var(--gradient-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        line-height: 1;
+        margin-bottom: 1rem;
+      }
+
+      .testimonialText {
+        font-size: 1rem;
+        color: var(--foreground-secondary);
+        line-height: 1.8;
+        margin-bottom: 2rem;
+      }
+
+      .testimonialAuthor {
+        .authorName {
+          font-size: 1.1rem;
+          font-weight: 600;
+          color: var(--foreground);
+          margin-bottom: 0.25rem;
+        }
+
+        .authorRole {
+          font-size: 0.9rem;
+          color: var(--foreground-secondary);
+        }
+      }
+
+      .speechBubbles {
+        position: absolute;
+        bottom: 1.5rem;
+        right: 1.5rem;
+
+        .bubble1,
+        .bubble2 {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          position: absolute;
+        }
+
+        .bubble1 {
+          background: #ef4444;
+          bottom: 0;
+          right: 0;
+          z-index: 2;
+        }
+
+        .bubble2 {
+          background: #3b82f6;
+          bottom: 10px;
+          right: 10px;
+          z-index: 1;
+        }
+      }
+    }
+  }
+
+  .dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: all 0.3s;
+
+      &.active {
+        background: var(--primary);
+        width: 32px;
+        border-radius: 6px;
+      }
+
+      &:hover {
+        background: var(--primary);
+      }
+    }
+  }
+
+  .floatingIcons {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 1;
+
+    .icon1,
+    .icon2,
+    .icon3,
+    .icon4,
+    .icon5,
+    .icon6 {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      animation: float 3s ease-in-out infinite;
+      opacity: 0.6;
+    }
+
+    .icon1 {
+      top: 10%;
+      left: 5%;
+      background: #10b981;
+    }
+
+    .icon2 {
+      top: 30%;
+      left: 3%;
+      background: #fbbf24;
+      animation-delay: 0.5s;
+    }
+
+    .icon3 {
+      bottom: 20%;
+      left: 5%;
+      background: #ec4899;
+      animation-delay: 1s;
+    }
+
+    .icon4 {
+      top: 10%;
+      right: 5%;
+      background: #ef4444;
+      animation-delay: 1.5s;
+    }
+
+    .icon5 {
+      top: 40%;
+      right: 3%;
+      background: #3b82f6;
+      animation-delay: 2s;
+    }
+
+    .icon6 {
+      bottom: 15%;
+      right: 5%;
+      background: #8b5cf6;
+      animation-delay: 2.5s;
+    }
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+

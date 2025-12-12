@@ -1,0 +1,204 @@
+.partners {
+  padding: 100px 0;
+  margin-top: -50px;
+  background: var(--background);
+  position: relative;
+  overflow: hidden;
+  height: 700px;
+
+  .backgroundImage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    // opacity: 1;
+  }
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 1;
+    margin-top: 191px;
+  }
+
+  .header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 4rem;
+    align-items: start;
+
+    @media (max-width: 1024px) {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .titleWrapper {
+      position: relative;
+      z-index: 1;
+
+      .wavyLine {
+        width: 80px;
+        height: 10px;
+        margin-bottom: 1rem;
+        position: relative;
+        display: flex;
+        align-items: center;
+        z-index: 3;
+
+        .wavyLineImage {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+        }
+      }
+
+      .title {
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--foreground);
+        line-height: 1.2;
+        position: relative;
+        z-index: 3;
+
+        @media (max-width: 768px) {
+          font-size: 2rem;
+        }
+
+        .highlight {
+          color: var(--primary);
+        }
+      }
+
+      .backgroundText {
+        position: absolute;
+        top: 18%;
+        left: -35px;
+        transform: translateY(-50%);
+        height: 102px;
+        z-index: 0;
+        pointer-events: none;
+
+        @media (max-width: 768px) {
+          height: 150px;
+        }
+
+        .brandImage {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          object-position: left center;
+        }
+      }
+    }
+
+    .description {
+      font-size: 1rem;
+      color: var(--foreground-secondary);
+      line-height: 1.8;
+      padding-top: 2rem;
+    }
+  }
+
+  .carousel {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    position: relative;
+    z-index: 1;
+
+    .arrow {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: transparent;
+      border: none;
+      color: var(--primary);
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+      flex-shrink: 0;
+      z-index: 2;
+      position: relative;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        padding: 2px;
+        background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+        -webkit-mask: 
+          linear-gradient(#fff 0 0) content-box, 
+          linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        z-index: -1;
+      }
+
+      &:hover {
+        transform: scale(1.1);
+        background: var(--gradient-primary);
+        color: white;
+
+        &::before {
+          display: none;
+        }
+      }
+    }
+
+    .swiper {
+      flex: 1;
+      padding: 20px 0;
+    }
+
+    .slide {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logoItem {
+      width: 100%;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      // transition: transform 0.3s, opacity 0.3s;
+
+      &:hover {
+        transform: scale(1.05);
+      }
+
+      .logoImage {
+        width: 100%;
+        height: 100%;
+        max-width: 200px;
+        object-fit: contain;
+        object-position: center;
+        // opacity: 0.9;
+        transition: opacity 0.3s, transform 0.3s;
+
+        &:hover {
+          opacity: 1;
+          transform: scale(1.05);
+        }
+      }
+
+      .logoText {
+        color: var(--foreground);
+        font-size: 1.2rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+    }
+  }
+}
+

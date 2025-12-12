@@ -1,0 +1,149 @@
+@import '../../styles/variables';
+
+.services {
+  width: 100%;
+}
+
+.hero {
+  background: linear-gradient(135deg, $primary 0%, $primary-dark 100%);
+  color: $white;
+  padding: 5rem 0;
+  text-align: center;
+
+  @media (max-width: $breakpoint-md) {
+    padding: 3rem 0;
+  }
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+
+  @media (max-width: $breakpoint-md) {
+    padding: 0 1rem;
+  }
+}
+
+.title {
+  font-size: $font-size-4xl;
+  font-weight: $font-weight-bold;
+  margin-bottom: 1.5rem;
+
+  @media (max-width: $breakpoint-md) {
+    font-size: $font-size-3xl;
+  }
+}
+
+.description {
+  font-size: $font-size-xl;
+  max-width: 800px;
+  margin: 0 auto;
+  opacity: 0.95;
+  line-height: 1.6;
+
+  @media (max-width: $breakpoint-md) {
+    font-size: $font-size-lg;
+  }
+}
+
+.section {
+  padding: 5rem 0;
+
+  @media (max-width: $breakpoint-md) {
+    padding: 3rem 0;
+  }
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+
+  @media (max-width: $breakpoint-md) {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.serviceCard {
+  padding: 2.5rem;
+  transition: transform $transition-base;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+}
+
+.serviceHeader {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.serviceIcon {
+  font-size: 2.5rem;
+}
+
+.serviceTitle {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-semibold;
+  color: var(--foreground);
+}
+
+.serviceDescription {
+  color: var(--foreground);
+  opacity: 0.8;
+  line-height: 1.6;
+  font-size: $font-size-base;
+}
+
+.ctaSection {
+  background: linear-gradient(135deg, $gray-900 0%, $gray-800 100%);
+  color: $white;
+  text-align: center;
+}
+
+.ctaContent {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.ctaTitle {
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-bold;
+  margin-bottom: 1rem;
+
+  @media (max-width: $breakpoint-md) {
+    font-size: $font-size-2xl;
+  }
+}
+
+.ctaDescription {
+  font-size: $font-size-lg;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+
+  @media (max-width: $breakpoint-md) {
+    font-size: $font-size-base;
+  }
+}
+
+.ctaButton {
+  display: inline-block;
+  background: $primary;
+  color: $white;
+  padding: 1rem 2rem;
+  border-radius: $radius-md;
+  text-decoration: none;
+  font-weight: $font-weight-semibold;
+  transition: all $transition-base;
+
+  &:hover {
+    background: $primary-dark;
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+  }
+}
+
