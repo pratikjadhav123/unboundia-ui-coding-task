@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import styles from './Header.module.scss';
 
 interface HeaderProps {
@@ -10,23 +11,31 @@ interface HeaderProps {
 
 const Header: React.FC<HeaderProps> = ({ className }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
 
-  const toggleDropdown = (item: string) => {
-    setOpenDropdown(openDropdown === item ? null : item);
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    // Check if it's an anchor link on the same page
+    if (href.startsWith('/#')) {
+      e.preventDefault();
+      const targetId = href.replace('/#', '');
+      const element = document.getElementById(targetId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+      setIsMenuOpen(false);
+    }
   };
 
   const navItems = [
     { label: 'Home', href: '/', hasDropdown: false },
-    { label: 'Clients', href: '/clients', hasDropdown: true },
-    { label: 'Services', href: '/services', hasDropdown: true },
-    { label: 'Projects', href: '/projects', hasDropdown: true },
-    { label: 'About', href: '/about', hasDropdown: true },
-    { label: 'Contact', href: '/contact', hasDropdown: false },
+    { label: 'Clients', href: '/#partners', hasDropdown: false },
+    { label: 'Services', href: '/#services', hasDropdown: false },
+    { label: 'Projects', href: '/#projects', hasDropdown: false },
+    { label: 'About', href: '/#about', hasDropdown: false },
+    { label: 'Contact', href: '/#contact', hasDropdown: false },
   ];
 
   return (
@@ -34,8 +43,14 @@ const Header: React.FC<HeaderProps> = ({ className }) => {
       <div className={styles.container}>
         <div className={styles.logo}>
           <Link href="/" className={styles.logoLink}>
-            <span className={styles.logoMain}>Arsu</span>
-            <span className={styles.logoSub}>Information Technology</span>
+            <Image
+              src="/logo.png"
+              alt="ATSU Information Technology"
+              width={100}
+              height={40}
+              quality={90}
+              className={styles.logoImage}
+            />
           </Link>
         </div>
 
@@ -45,7 +60,7 @@ const Header: React.FC<HeaderProps> = ({ className }) => {
               <Link 
                 href={item.href} 
                 className={styles.navLink}
-                onClick={() => !item.hasDropdown && setIsMenuOpen(false)}
+                onClick={(e) => handleNavClick(e, item.href)}
               >
                 {item.label}
                 {item.hasDropdown && (

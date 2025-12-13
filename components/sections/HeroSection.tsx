@@ -17,6 +17,16 @@ const HeroSection: React.FC = () => {
                     style={{ objectFit: 'cover', objectPosition: 'center' }}
                 />
             </div>
+            <div className={styles.wstrokeElement}>
+                <Image
+                    src="/wstroke.png"
+                    alt="Wave Stroke"
+                    fill
+                    priority
+                    quality={90}
+                    style={{ objectFit: 'cover', objectPosition: 'center' }}
+                />
+            </div>
 
             <div className={styles.container}>
                 <div className={styles.backgroundImage}>

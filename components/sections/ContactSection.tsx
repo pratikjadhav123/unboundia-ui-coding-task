@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
+import toast from 'react-hot-toast';
 import styles from './ContactSection.module.scss';
 
 const ContactSection: React.FC = () => {
@@ -9,11 +11,34 @@ const ContactSection: React.FC = () => {
     email: '',
     message: '',
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission
-    console.log('Form submitted:', formData);
+    setIsSubmitting(true);
+
+    // Simulate API call
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+
+    // Show success notification
+    toast.success('Message sent successfully! We will get back to you soon.', {
+      duration: 4000,
+      position: 'top-right',
+      style: {
+        background: '#10b981',
+        color: '#fff',
+        borderRadius: '8px',
+        padding: '16px',
+      },
+      iconTheme: {
+        primary: '#fff',
+        secondary: '#10b981',
+      },
+    });
+
+    // Reset form
+    setFormData({ name: '', email: '', message: '' });
+    setIsSubmitting(false);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -24,28 +49,59 @@ const ContactSection: React.FC = () => {
   };
 
   return (
-    <section className={styles.contact}>
-      <div className={styles.backgroundText}>CALL</div>
-      <div className={styles.wavyLine}></div>
+    <section id="contact" className={styles.contact}>
+      <div className={styles.backgroundText}>
+        <Image
+          src="/call-bg.png"
+          alt="CALL"
+          width={250}
+          height={100}
+          quality={90}
+          className={styles.callBgImage}
+        />
+      </div>
+
       <div className={styles.container}>
         <div className={styles.content}>
           <div className={styles.illustration}>
-            <div className={styles.illustrationPlaceholder}>
-              <div className={styles.character}>
-                <div className={styles.characterBody}></div>
-                <div className={styles.laptop}></div>
-                <div className={styles.phone}></div>
-                <div className={styles.chair}></div>
-                <div className={styles.plant}></div>
-              </div>
-            </div>
+            {/* <div className={styles.wavyLine}>
+              <Image
+                src="/pseudo.png"
+                alt="Wavy Line"
+                width={80}
+                height={10}
+                quality={90}
+                className={styles.wavyLineImage}
+              />
+            </div> */}
+            <Image
+              src="/contact-img.png"
+              alt="Contact Illustration"
+              width={500}
+              height={450}
+              quality={90}
+              priority
+              className={styles.contactImage}
+            />
           </div>
           <div className={styles.formContent}>
-            <h2 className={styles.title}>
-              Ready to Work Together
-              <br />
-              In News Projects ?
-            </h2>
+            <div className={styles.headerWrapper}>
+              <div className={styles.wavyLineForm}>
+                <Image
+                  src="/pseudo.png"
+                  alt="Wavy Line"
+                  width={80}
+                  height={10}
+                  quality={90}
+                  className={styles.wavyLineImage}
+                />
+              </div>
+              <h2 className={styles.title}>
+                Ready to Work Together
+                <br />
+                In News Projects ?
+              </h2>
+            </div>
             <form className={styles.form} onSubmit={handleSubmit}>
               <div className={styles.formGroup}>
                 <input
@@ -76,12 +132,16 @@ const ContactSection: React.FC = () => {
                   value={formData.message}
                   onChange={handleChange}
                   required
-                  rows={5}
+                  rows={4}
                   className={styles.textarea}
                 />
               </div>
-              <button type="submit" className={styles.submitButton}>
-                Send Message
+              <button 
+                type="submit" 
+                className={styles.submitButton}
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? 'Sending...' : 'Send Message'}
               </button>
             </form>
           </div>
@@ -92,4 +152,3 @@ const ContactSection: React.FC = () => {
 };
 
 export default ContactSection;
-

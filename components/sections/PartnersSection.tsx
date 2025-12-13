@@ -16,7 +16,7 @@ const PartnersSection: React.FC = () => {
   const swiperRef = useRef<SwiperType | null>(null);
 
   return (
-    <section className={styles.partners}>
+    <section id="partners" className={styles.partners}>
       <div className={styles.backgroundImage}>
         <Image
           src="/partners-bg.png"

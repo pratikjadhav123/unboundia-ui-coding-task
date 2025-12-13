@@ -1,20 +1,20 @@
 .footer {
   background: var(--background);
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 80px 0 30px;
+  padding: 60px 0 30px;
   color: var(--foreground);
 
   .container {
-    max-width: 1400px;
+    max-width: 1100px;
     margin: 0 auto;
     padding: 0 2rem;
   }
 
   .content {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: 1.2fr 1fr 1fr 1.5fr;
     gap: 3rem;
-    margin-bottom: 3rem;
+    margin-bottom: 2.5rem;
 
     @media (max-width: 1024px) {
       grid-template-columns: repeat(2, 1fr);
@@ -27,24 +27,17 @@
 
     .section {
       .logo {
-        margin-bottom: 2rem;
+        margin-bottom: 1.5rem;
 
-        .logoMain {
-          font-size: 1.5rem;
-          font-weight: 700;
-          letter-spacing: 0.05em;
-          color: var(--foreground);
-          margin-bottom: 0.25rem;
-        }
-
-        .logoSub {
-          font-size: 0.85rem;
-          color: var(--foreground-secondary);
+        .logoImage {
+          width: 120px;
+          height: auto;
+          object-fit: contain;
         }
       }
 
       .followTitle {
-        font-size: 1rem;
+        font-size: 0.95rem;
         font-weight: 600;
         color: var(--foreground);
         margin-bottom: 1rem;
@@ -52,11 +45,11 @@
 
       .socialLinks {
         display: flex;
-        gap: 1rem;
+        gap: 0.75rem;
 
         .socialLink {
-          width: 40px;
-          height: 40px;
+          width: 36px;
+          height: 36px;
           border-radius: 50%;
           border: 1px solid rgba(255, 255, 255, 0.2);
           display: flex;
@@ -65,7 +58,11 @@
           color: var(--foreground);
           text-decoration: none;
           transition: all 0.3s;
-          font-weight: 600;
+
+          svg {
+            width: 14px;
+            height: 14px;
+          }
 
           &:hover {
             background: var(--primary);
@@ -76,10 +73,10 @@
       }
 
       .sectionTitle {
-        font-size: 1.1rem;
+        font-size: 1rem;
         font-weight: 600;
         color: var(--foreground);
-        margin-bottom: 1.5rem;
+        margin-bottom: 1.25rem;
       }
 
       .links {
@@ -88,12 +85,12 @@
         margin: 0;
 
         li {
-          margin-bottom: 0.75rem;
+          margin-bottom: 0.6rem;
 
           .link {
             color: var(--foreground-secondary);
             text-decoration: none;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             transition: color 0.3s;
 
             &:hover {
@@ -109,10 +106,10 @@
         margin: 0;
 
         li {
-          margin-bottom: 1rem;
+          margin-bottom: 0.75rem;
           color: var(--foreground-secondary);
-          font-size: 0.95rem;
-          line-height: 1.6;
+          font-size: 0.9rem;
+          line-height: 1.5;
 
           .link {
             color: var(--foreground-secondary);
@@ -128,70 +125,56 @@
 
       .newsletterText {
         font-size: 0.95rem;
-        color: var(--foreground-secondary);
-        line-height: 1.6;
-        margin-bottom: 1.5rem;
+        font-weight: 500;
+        color: var(--foreground);
+        line-height: 1.5;
+        margin-bottom: 1.25rem;
       }
 
       .newsletterForm {
-        display: flex;
-        gap: 0.5rem;
-        align-items: center;
-
-        @media (max-width: 768px) {
-          flex-direction: column;
-          align-items: stretch;
-        }
-
         .inputWrapper {
-          flex: 1;
-          position: relative;
           display: flex;
           align-items: center;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+          padding-bottom: 0.5rem;
 
           .inputIcon {
-            position: absolute;
-            left: 1rem;
             color: var(--foreground-secondary);
-            font-size: 1.2rem;
+            font-size: 1rem;
+            margin-right: 0.75rem;
           }
 
           .newsletterInput {
-            width: 100%;
-            padding: 0.75rem 1rem 0.75rem 3rem;
+            flex: 1;
             background: transparent;
             border: none;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
             color: var(--foreground);
-            font-size: 0.95rem;
-            transition: border-color 0.3s;
+            font-size: 0.9rem;
+            padding: 0.5rem 0;
 
             &:focus {
               outline: none;
-              border-bottom-color: var(--primary);
             }
 
             &::placeholder {
               color: var(--foreground-secondary);
             }
           }
-        }
 
-        .newsletterButton {
-          padding: 0.75rem 1.5rem;
-          background: var(--gradient-primary);
-          border: none;
-          border-radius: 8px;
-          color: white;
-          font-size: 0.95rem;
-          font-weight: 600;
-          cursor: pointer;
-          transition: transform 0.3s, box-shadow 0.3s;
-          white-space: nowrap;
+          .newsletterButton {
+            background: transparent;
+            border: none;
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.3s;
+            white-space: nowrap;
+            padding: 0.5rem 0;
 
-          &:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
+            &:hover {
+              color: #818cf8;
+            }
           }
         }
       }
@@ -202,7 +185,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-top: 2rem;
+    padding-top: 1.5rem;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
 
     @media (max-width: 768px) {
@@ -212,13 +195,13 @@
     }
 
     .copyright {
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       color: var(--foreground-secondary);
     }
 
     .bottomLinks {
       display: flex;
-      gap: 2rem;
+      gap: 1.5rem;
 
       @media (max-width: 768px) {
         flex-direction: column;
@@ -228,7 +211,7 @@
       .bottomLink {
         color: var(--foreground-secondary);
         text-decoration: none;
-        font-size: 0.9rem;
+        font-size: 0.85rem;
         transition: color 0.3s;
 
         &:hover {

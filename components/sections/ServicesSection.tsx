@@ -7,7 +7,7 @@ import styles from './ServicesSection.module.scss';
 
 const ServicesSection: React.FC = () => {
   return (
-    <section className={styles.services}>
+    <section id="services" className={styles.services}>
       <div className={styles.backgroundText}>
         <Image
           src="/services-bg.png"

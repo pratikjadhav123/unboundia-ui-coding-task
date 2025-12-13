@@ -8,17 +8,7 @@ import styles from './AchievementSection.module.scss';
 const AchievementSection: React.FC = () => {
   return (
     <section className={styles.achievement}>
-      <div className={styles.backgroundText}>
-        <Image
-          src="/fact-bg.png"
-          alt="FACT"
-          fill
-          priority
-          quality={90}
-          style={{ objectFit: 'contain', objectPosition: 'left top' }}
-          className={styles.factBgImage}
-        />
-      </div>
+
       <div className={styles.container}>
         <div className={styles.content}>
           <div className={styles.textContent}>
@@ -39,6 +29,17 @@ const AchievementSection: React.FC = () => {
                 <br />
                 Achievement
               </h2>
+              <div className={styles.backgroundText}>
+                <Image
+                  src="/fact-bg.png"
+                  alt="FACT"
+                  fill
+                  priority
+                  quality={90}
+                  style={{ objectFit: 'contain', objectPosition: 'left top' }}
+                  className={styles.factBgImage}
+                />
+              </div>
             </div>
             <p className={styles.description}>
               Sed ut perspiciatis unde omnis iste natus error sit veys
@@ -52,8 +53,8 @@ const AchievementSection: React.FC = () => {
                 <Image
                   src="/play-icon.png"
                   alt="Play"
-                  width={30}
-                  height={30}
+                  width={80}
+                  height={80}
                   quality={90}
                   className={styles.playIcon}
                 />

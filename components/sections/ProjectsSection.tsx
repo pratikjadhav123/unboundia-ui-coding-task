@@ -15,7 +15,7 @@ const ProjectsSection: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <section className={styles.projects}>
+    <section id="projects" className={styles.projects}>
       <div className={styles.backgroundText}>
         <Image
           src="/projects-bg.png"

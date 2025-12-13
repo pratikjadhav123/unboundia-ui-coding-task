@@ -7,7 +7,7 @@ import styles from './AboutSection.module.scss';
 
 const AboutSection: React.FC = () => {
   return (
-    <section className={styles.about}>
+    <section id="about" className={styles.about}>
       <div className={styles.container}>
         <div className={styles.content}>
           <div className={styles.textContent}>

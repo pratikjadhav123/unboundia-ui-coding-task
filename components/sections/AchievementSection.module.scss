@@ -1,21 +1,21 @@
 .achievement {
-  padding: 80px 0;
-  background: var(--background);
+  padding: 100px 0;
+  background: var(--background-secondary);
   position: relative;
   overflow: hidden;
 
   .backgroundText {
     position: absolute;
-    top: 40px;
-    left: 10%;
-    width: 250px;
-    height: 100px;
+    top: -4px;
+    left: 2%;
+    width: 300px;
+    height: 120px;
     z-index: 0;
     pointer-events: none;
 
     @media (max-width: 768px) {
-      width: 150px;
-      height: 60px;
+      width: 180px;
+      height: 70px;
     }
 
     .factBgImage {
@@ -25,7 +25,7 @@
   }
 
   .container {
-    max-width: 1400px;
+    max-width: 1100px;
     margin: 0 auto;
     padding: 0 2rem;
     position: relative;
@@ -36,8 +36,8 @@
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 4rem;
-    align-items: flex-start;
-    margin-bottom: 3rem;
+    align-items: center;
+    margin-bottom: 4rem;
 
     @media (max-width: 1024px) {
       grid-template-columns: 1fr;
@@ -62,7 +62,7 @@
       }
 
       .title {
-        font-size: 2.2rem;
+        font-size: 2.5rem;
         font-weight: 700;
         color: var(--foreground);
         line-height: 1.3;
@@ -74,49 +74,55 @@
     }
 
     .description {
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       color: var(--foreground-secondary);
-      line-height: 1.7;
-      max-width: 450px;
+      line-height: 1.8;
+      max-width: 480px;
     }
   }
 
   .videoPlayer {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
+    padding-top: 0;
 
     .videoCircle {
-      width: 80px;
-      height: 80px;
+      width: 280px;
+      height: 280px;
       border-radius: 50%;
-      background: rgba(30, 30, 45, 0.8);
+      background: radial-gradient(circle at center, rgba(25, 30, 45, 0.95) 0%, rgba(15, 20, 35, 0.98) 50%, rgba(10, 15, 25, 1) 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
-      border: 2px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 
+        0 0 80px rgba(20, 25, 40, 0.9),
+        0 0 120px rgba(15, 20, 35, 0.7),
+        inset 0 0 60px rgba(0, 0, 0, 0.4);
 
       .playButton {
-        width: 100%;
-        height: 100%;
+        width: 100px;
+        height: 100px;
         border-radius: 50%;
-        background: transparent;
+        background: #ffffff;
         border: none;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: transform 0.3s;
+        transition: transform 0.3s, box-shadow 0.3s;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
 
         &:hover {
-          transform: scale(1.1);
+          transform: scale(1.05);
+          box-shadow: 0 6px 40px rgba(0, 0, 0, 0.4);
         }
 
         .playIcon {
-          width: 30px;
-          height: 30px;
-          object-fit: contain;
+          width: 100%;
+          // height: 80px;
+          // object-fit: contain;
         }
       }
     }
@@ -132,21 +138,49 @@
     }
 
     .achievementCard {
-      background: rgba(30, 30, 45, 0.6);
-      border-radius: 12px;
-      padding: 2rem;
+      background: rgba(25, 25, 40, 0.8);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
       text-align: center;
       transition: transform 0.3s, box-shadow 0.3s;
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      position: relative;
+      overflow: hidden;
+
+      // Gradient border effect
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #6366f1, #8b5cf6, #a855f7);
+        opacity: 0.6;
+      }
+
+      // Left border gradient
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 2px;
+        height: 100%;
+        background: linear-gradient(180deg, #6366f1 0%, transparent 50%);
+        opacity: 0.6;
+      }
 
       &:hover {
         transform: translateY(-5px);
-        box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
-        border-color: rgba(99, 102, 241, 0.3);
+        box-shadow: 0 15px 40px rgba(99, 102, 241, 0.2);
+
+        &::before {
+          opacity: 1;
+        }
       }
 
       .achievementIcon {
-        margin-bottom: 1rem;
+        margin-bottom: 1.5rem;
         display: flex;
         justify-content: center;
 
@@ -158,19 +192,20 @@
       }
 
       .achievementNumber {
-        font-size: 2.5rem;
+        font-size: 3rem;
         font-weight: 700;
         color: var(--foreground);
         margin-bottom: 0.5rem;
 
         sup {
-          font-size: 1.2rem;
+          font-size: 1.5rem;
           color: var(--primary);
+          margin-left: 2px;
         }
       }
 
       .achievementLabel {
-        font-size: 0.9rem;
+        font-size: 0.95rem;
         color: var(--foreground-secondary);
       }
     }

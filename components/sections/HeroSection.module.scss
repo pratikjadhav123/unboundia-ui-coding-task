@@ -1,11 +1,11 @@
 .hero {
   position: relative;
-  min-height: 100vh;
   display: flex;
   align-items: center;
-  padding: 120px 0 80px;
+  padding: 100px 0 0px;
   background: var(--background);
   overflow: hidden;
+  
 
   .strokeElement {
     position: absolute;
@@ -14,9 +14,19 @@
     right: 0;
     bottom: 0;
     width: 100%;
-    z-index: 0;
-    opacity: 0.3;
+    opacity: 0.5;
     pointer-events: none;
+  }
+
+  .wstrokeElement {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    pointer-events: none;
+    opacity: 0.5;
   }
 
   .backgroundImage {
@@ -31,9 +41,8 @@
   }
 
   .container {
-    max-width: 1400px;
+    max-width: 1100px;
     margin: 0 auto;
-    padding: 0 2rem;
     position: relative;
     z-index: 2;
     width: 100%;
@@ -57,8 +66,9 @@
     position: relative;
 
     .title {
-      font-size: 4.5rem;
-      font-weight: 700;
+      font-family: var(--font-jost), sans-serif;
+      font-size: 65px;
+      font-weight: 700; // Bold
       line-height: 1.1;
       color: var(--foreground);
       margin-bottom: 1.5rem;
@@ -87,7 +97,9 @@
     }
 
     .subtitle {
+      font-family: var(--font-kumbh-sans), sans-serif;
       font-size: 1.25rem;
+      font-weight: 400;
       color: var(--foreground-secondary);
       line-height: 1.6;
       max-width: 500px;

@@ -31,7 +31,11 @@ $spacing-xl: 2rem;
 $spacing-2xl: 3rem;
 $spacing-3xl: 4rem;
 
-// Typography
+// Typography - Font Families
+$font-heading: var(--font-jost), sans-serif;
+$font-body: var(--font-kumbh-sans), sans-serif;
+
+// Typography - Font Sizes
 $font-size-xs: 0.75rem;
 $font-size-sm: 0.875rem;
 $font-size-base: 1rem;

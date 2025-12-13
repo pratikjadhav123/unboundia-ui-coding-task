@@ -14,17 +14,7 @@ const SEOSection: React.FC = () => {
 
   return (
     <section className={styles.seo}>
-      <div className={styles.backgroundText}>
-        <Image
-          src="/seo-bg.png"
-          alt="SEO"
-          fill
-          priority
-          quality={90}
-          style={{ objectFit: 'contain', objectPosition: 'left top' }}
-          className={styles.seoBgImage}
-        />
-      </div>
+
       <div className={styles.container}>
         <div className={styles.content}>
           <div className={styles.textContent}>
@@ -45,6 +35,17 @@ const SEOSection: React.FC = () => {
                 <br />
                 Optimization Easily
               </h2>
+              <div className={styles.backgroundText}>
+                <Image
+                  src="/seo-bg.png"
+                  alt="SEO"
+                  fill
+                  priority
+                  quality={90}
+                  style={{ objectFit: 'contain', objectPosition: 'left top' }}
+                  className={styles.seoBgImage}
+                />
+              </div>
             </div>
             <p className={styles.description}>
               Quis autem vel eum iure reprehenderit qui in ea voluptates
@@ -52,8 +53,8 @@ const SEOSection: React.FC = () => {
             </p>
             <div className={styles.faqs}>
               {faqs.map((faq) => (
-                <div 
-                  key={faq.id} 
+                <div
+                  key={faq.id}
                   className={`${styles.faqItem} ${openFAQ === faq.id ? styles.faqOpen : ''}`}
                 >
                   <button

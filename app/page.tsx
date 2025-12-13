@@ -15,15 +15,17 @@ export default function Home() {
   return (
     <div className={styles.home}>
       <HeroSection />
-      <PartnersSection />
-      <FeaturesSection />
-      <AboutSection />
-      <ServicesSection />
-      <ProjectsSection />
-      <SEOSection />
-      <AchievementSection />
-      <TestimonialsSection />
-      <ContactSection />
+      <div style={{ marginTop: '-186px' }}>
+        <PartnersSection />
+        <FeaturesSection />
+        <AboutSection />
+        <ServicesSection />
+        <ProjectsSection />
+        <SEOSection />
+        <AchievementSection />
+        <TestimonialsSection />
+        <ContactSection />
+      </div>
     </div>
   );
 }
